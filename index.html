@@ -291,7 +291,7 @@ function aturSandi(akunnya){
   let ok=false;
   q('.batal').onclick=async()=>{d.remove(); if(ok&&lupa) await sb.auth.signOut()};
   q('.minta').onclick=async()=>{
-    const {data,error}=await sb.auth.signInWithOtp({email:q('.em').value.trim().toLowerCase(),options:{shouldCreateUser:false}});
+    const {data,error}=await sb.auth.signInWithOtp({email:q('.em').value.trim().toLowerCase(),options:{shouldCreateUser:true}});
     if(error) return pesan('Gagal kirim kode: '+error.message);
     ok=false; q('.langkah').hidden=false; q('.em').readOnly=true;
     pesan(data?.kode?'Mode contoh, email tidak dikirim. Kode: '+data.kode:'Kode dikirim, cek Gmail (termasuk spam).');
